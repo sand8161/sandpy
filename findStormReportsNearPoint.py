@@ -23,7 +23,7 @@ from tqdm import tqdm
 #############################################################################
 
 
-def main(reportFile, point, outputDir, outputFile = 'stormReportsNearX'):
+def main(reportFile, point, outputDir, outputFile = 'stormReportsNearX', distanceThreshold = 1.5):
    outputFile = re.sub(r'[X]', point, outputFile)
    point = re.sub(r'[^0-9+\-*/.,]', '', point)
    lat, lon = point.split(',')
@@ -46,7 +46,7 @@ def main(reportFile, point, outputDir, outputFile = 'stormReportsNearX'):
    #count = 0
    # Loop through the dataframe to download radar data for each DI
    for entry in tqdm(fileInfo):
-      if calculateDist(entry["lat"], entry["lon"], lat, lon) <= 1.6:
+      if calculateDist(entry["lat"], entry["lon"], lat, lon) <= distanceThreshold:
          ids.append(entry["id"])
    
    #torids   = list(set([id for id, pretor in zip(df["ID_date"], pretorcol) if pretor]))   
@@ -87,8 +87,9 @@ def calculateDist(lat1, lon1, lat2, lon2):
    return distance
 
 if __name__ == "__main__":
-   parser = argparse.ArgumentParser(description='Links pretor locations to data points.')
+   parser = argparse.ArgumentParser(description='Creates a csv with storm reports within X km of a given location.')
    parser.add_argument('-o', metavar='outputFile', type=str,  nargs='?', default='stormReportsNearX', help='Output file name (default: stormReportsNearX.csv)')    
+   parser.add_argument('-t', metavar='distanceThreshold', type=str,  nargs='?', default=1.5, help='Distance threshold in km.')    
    parser.add_argument('point',      type=str, nargs=1, help='latitude,longitude point')
    parser.add_argument('reportFile', type=str, nargs=1, help='Input csv')
    parser.add_argument('outputDir',  type=str, nargs=1, help='Output directory where the output file will be saved')
@@ -102,6 +103,6 @@ if __name__ == "__main__":
       print("Creating {}.".format(args.outputDir[0]))
       print("mkdir {}".format(args.outputDir[0]))
       
-   main(args.reportFile[0], args.point[0], args.outputDir[0], outputFile = args.o)
+   main(args.reportFile[0], args.point[0], args.outputDir[0], outputFile = args.o, distanceThreshold = args.t)
 
    #kelsi: 35.332673838701936,-97.44996004676442
