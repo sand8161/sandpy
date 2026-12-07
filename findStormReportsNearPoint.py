@@ -12,12 +12,6 @@ from tqdm import tqdm
 
 #############################################################################
 #
-# Reads in StormEvent files from NCEI from a specified folder and year range and writes
-# a comma separated .csv file to specified output directory of tornado, severe hail and severe thunderstorm wind.
-# You can set a time threshold to not include severe reports within a certain time of a tornado.
-#
-# Example command: python expandReports.py /Users/theasandmael/2011_Severe_Storm_Reports_Dual-pol_Only.csv /Users/theasandmael/Documents/nexrad-stations.csv /Users/theasandmael
-#
 # Author:  Thea Sandmael - 20190514
 #
 #############################################################################
